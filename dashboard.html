@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blood & Fire Ledger — Dashboard</title>
+
+<style>
+:root{
+  --bg0:#05070c;
+  --bg1:#070a12;
+  --ink:#eaf1ff;
+  --muted:rgba(234,241,255,.75);
+
+  --emerald:#16a34a;
+  --violet:#8b5cf6;
+  --cyan:#22d3ee;
+  --gold:#fbbf24;
+
+  --radius:20px;
+  --ease:cubic-bezier(.2,.9,.2,1);
+}
+
+/* ------------------ PAGE BACKGROUND ------------------ */
+html,body{
+  margin:0;
+  padding:0;
+  height:100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+  color:var(--ink);
+  overflow:hidden;
+
+  background:
+    radial-gradient(1200px 900px at 15% 20%, rgba(34,211,238,.22), transparent 60%),
+    radial-gradient(900px 800px at 80% 25%, rgba(139,92,246,.18), transparent 55%),
+    radial-gradient(1000px 900px at 65% 85%, rgba(22,163,74,.16), transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+/* ------------------ TOP HEADER ------------------ */
+header{
+  width:100%;
+  padding:22px 26px 10px;
+  box-sizing:border-box;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.brand h1{
+  margin:0;
+  font-size:1.2rem;
+  letter-spacing:.3px;
+}
+
+.brand p{
+  margin:0;
+  font-size:.85rem;
+  color:var(--muted);
+}
+
+/* BDL badge */
+#bdl-flag{
+  background: linear-gradient(135deg, var(--emerald), var(--violet));
+  padding: 10px 16px;
+  color: #fff;
+  font-size: .78em;
+  font-weight: 900;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.2);
+}
+
+/* ------------------ MAIN LAYOUT ------------------ */
+.wrapper{
+  width:100%;
+  height:calc(100% - 85px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+  box-sizing:border-box;
+}
+
+/* ------------------ BUTTON GRID ------------------ */
+main{
+  width:min(1100px, 96%);
+  height:min(520px, 78vh);
+  display:grid;
+
+  /* 6-slot layout */
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+
+  gap:22px;
+}
+
+/* ------------------ PREMIUM BUTTON CARD ------------------ */
+.glass-btn{
+  position:relative;
+  border:none;
+  cursor:pointer;
+
+  border-radius:var(--radius);
+  padding:22px 20px;
+
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.16);
+  backdrop-filter: blur(18px);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+
+  box-shadow: 0 18px 55px rgba(0,0,0,.45);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  overflow:hidden;
+}
+
+.glass-btn::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:inherit;
+  background: linear-gradient(135deg,
+    rgba(34,211,238,.25),
+    rgba(139,92,246,.20),
+    rgba(22,163,74,.20)
+  );
+  opacity:0;
+  transition: opacity .35s var(--ease);
+  z-index:0;
+}
+
+.glass-btn:hover{
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 28px 90px rgba(0,0,0,.55);
+}
+
+.glass-btn:hover::before{
+  opacity:1;
+}
+
+/* content above glow */
+.btn-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+}
+
+/* icon bubble */
+.icon{
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:1.4rem;
+  margin-bottom:12px;
+
+  background: rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+
+.title{
+  font-size:1.05rem;
+  font-weight:1000;
+  margin:0;
+}
+
+.desc{
+  margin-top:8px;
+  font-size:.88rem;
+  color:rgba(234,241,255,.82);
+  line-height:1.25rem;
+}
+
+/* little shimmer line */
+.shine{
+  position:absolute;
+  top:-40%;
+  left:-30%;
+  width:70%;
+  height:200%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+  animation: shimmer 5.5s linear infinite;
+  z-index:1;
+  opacity:.7;
+}
+
+@keyframes shimmer{
+  0%{ transform:translateX(-120%) rotate(18deg); }
+  100%{ transform:translateX(220%) rotate(18deg); }
+}
+
+/* ------------------ WALKING PERSON ------------------ */
+#walker-container{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  height:160px;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:50;
+}
+
+#walker{
+  position:absolute;
+  bottom:0;
+  left:-120px;
+  width:120px;
+  height:160px;
+
+  /* IMPORTANT: put the sprite in the same folder as dashboard.html */
+  background-image:url('A_sprite_sheet_of_a_man_marching_and_holding_a_fla.png');
+  background-size:1000% 100%;
+
+  animation: walkCycle 1s steps(10) infinite,
+             moveForward 18s linear infinite;
+}
+
+@keyframes walkCycle{
+  0%{ background-position:0% 0%; }
+  100%{ background-position:-1000% 0%; }
+}
+
+@keyframes moveForward{
+  0%{ left:-140px; }
+  100%{ left:calc(100% + 140px); }
+}
+
+/* ------------------ RESPONSIVE ------------------ */
+@media(max-width:900px){
+  main{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
+    height:auto;
+  }
+  .wrapper{
+    align-items:flex-start;
+    overflow:auto;
+    padding-bottom:200px;
+  }
+}
+
+@media(max-width:520px){
+  main{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Blood & Fire Ledger</h1>
+    <p>Dashboard • Choose a module to manage church records</p>
+  </div>
+
+  <div id="bdl-flag">B.D.L</div>
+</header>
+
+<div class="wrapper">
+  <main>
+
+    <button class="glass-btn" onclick="location.href='dashboard.html'">
+      <div class="shine"></div>
+      <div class="btn-content">
+        <div class="icon">🏠</div>
+        <p class="title">Home</p>
+        <div class="desc">Return to the main dashboard overview</div>
+      </div>
+    </button>
+
+    <button class="glass-btn" onclick="location.href='register.html'">
+      <div class="shine"></div>
+      <div class="btn-content">
+        <div class="icon">🧾</div>
+        <p class="title">Register</p>
+        <div class="desc">Add and manage member registration records</div>
+      </div>
+    </button>
+
+    <button class="glass-btn" onclick="location.href='tithes.html'">
+      <div class="shine"></div>
+      <div class="btn-content">
+        <div class="icon">💰</div>
+        <p class="title">Tithes</p>
+        <div class="desc">Manage all tithes and offerings in one place</div>
+      </div>
+    </button>
+
+    <button class="glass-btn" onclick="location.href='calendar.html'">
+      <div class="shine"></div>
+      <div class="btn-content">
+        <div class="icon">📅</div>
+        <p class="title">Calendar</p>
+        <div class="desc">Schedule services, programs, and church events</div>
+      </div>
+    </button>
+
+    <button class="glass-btn" onclick="location.href='inventory.html'">
+      <div class="shine"></div>
+      <div class="btn-content">
+        <div class="icon">📦</div>
+        <p class="title">Inventory</p>
+        <div class="desc">Track items, supplies, and church resources</div>
+      </div>
+    </button>
+
+    <!-- UPDATED BUTTON: Attendance -> Brigade -->
+    <button class="glass-btn" onclick="location.href='brigade_register.html'">
+      <div class="shine"></div>
+      <div class="btn-content">
+        <div class="icon">🛡️</div>
+        <p class="title">Brigade</p>
+        <div class="desc">Youth, Senior, and Junior Soldier brigade records</div>
+      </div>
+    </button>
+
+  </main>
+</div>
+
+<!-- WALKING PERSON -->
+<div id="walker-container">
+  <div id="walker"></div>
+</div>
+
+</body>
+</html>

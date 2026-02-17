@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blood & Fire Ledger — Junior Soldier Register (2026)</title>
+
+<style>
+:root{
+  --bg0:#05070c;
+  --bg1:#070a12;
+  --ink:#eaf1ff;
+  --muted:rgba(234,241,255,.75);
+
+  --emerald:#16a34a;
+  --violet:#8b5cf6;
+  --cyan:#22d3ee;
+  --gold:#fbbf24;
+  --red:#ef4444;
+
+  --radius:20px;
+  --ease:cubic-bezier(.2,.9,.2,1);
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+  color:var(--ink);
+
+  background:
+    radial-gradient(1200px 900px at 15% 20%, rgba(34,211,238,.22), transparent 60%),
+    radial-gradient(900px 800px at 80% 25%, rgba(139,92,246,.18), transparent 55%),
+    radial-gradient(1000px 900px at 65% 85%, rgba(22,163,74,.16), transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+/* ------------------ HEADER ------------------ */
+header{
+  width:100%;
+  padding:22px 26px 10px;
+  box-sizing:border-box;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.brand h1{
+  margin:0;
+  font-size:1.25rem;
+  letter-spacing:.3px;
+}
+
+.brand p{
+  margin:0;
+  font-size:.9rem;
+  color:var(--muted);
+}
+
+#bdl-flag{
+  background: linear-gradient(135deg, var(--emerald), var(--violet));
+  padding: 10px 16px;
+  color: #fff;
+  font-size: .78em;
+  font-weight: 900;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.2);
+}
+
+/* ------------------ LAYOUT ------------------ */
+.wrapper{
+  width:100%;
+  padding:18px;
+  box-sizing:border-box;
+  display:flex;
+  justify-content:center;
+}
+
+.container{
+  width:min(1200px, 98%);
+  display:grid;
+  grid-template-columns: 420px 1fr;
+  gap:18px;
+  padding-bottom:40px;
+}
+
+/* ------------------ GLASS CARD ------------------ */
+.card{
+  border-radius:var(--radius);
+  background: rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.16);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 55px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+
+.card-head{
+  padding:18px 18px 14px;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.card-head h2{
+  margin:0;
+  font-size:1.05rem;
+  font-weight:1000;
+}
+
+.card-head p{
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+/* ------------------ FORM ------------------ */
+.form{
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+label{
+  font-weight:900;
+  font-size:.9rem;
+  color:rgba(234,241,255,.9);
+}
+
+input, select{
+  width:100%;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.22);
+  color:var(--ink);
+  outline:none;
+  font-size:.95rem;
+}
+
+input::placeholder{
+  color:rgba(234,241,255,.45);
+}
+
+/* buttons */
+.btn-row{
+  display:flex;
+  gap:10px;
+  margin-top:6px;
+}
+
+.btn{
+  flex:1;
+  border:none;
+  cursor:pointer;
+  border-radius:16px;
+  padding:12px 14px;
+  font-weight:1000;
+  letter-spacing:.2px;
+  transition: transform .25s var(--ease);
+}
+
+.btn:hover{ transform: translateY(-3px); }
+
+.btn-add{
+  background: linear-gradient(135deg, rgba(34,211,238,.9), rgba(139,92,246,.9));
+  color:#06101a;
+}
+
+.btn-clear{
+  background: rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  color:var(--ink);
+}
+
+.btn-danger{
+  background: rgba(239,68,68,.14);
+  border:1px solid rgba(239,68,68,.25);
+  color: #ffd6d6;
+}
+
+.btn-mini{
+  border:none;
+  cursor:pointer;
+  border-radius:999px;
+  padding:10px 14px;
+  font-weight:1000;
+  color:var(--ink);
+  background: rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);
+  transition: transform .25s var(--ease);
+  white-space:nowrap;
+}
+
+.btn-mini:hover{
+  transform: translateY(-3px);
+}
+
+.btn-record{
+  background: linear-gradient(135deg, rgba(34,211,238,.25), rgba(139,92,246,.25));
+  border:1px solid rgba(34,211,238,.25);
+}
+
+.btn-done{
+  background: rgba(22,163,74,.16);
+  border:1px solid rgba(22,163,74,.28);
+}
+
+/* ------------------ TABLE ------------------ */
+.table-wrap{
+  padding:16px;
+  overflow:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:780px;
+}
+
+th, td{
+  text-align:left;
+  padding:14px 12px;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  font-size:.95rem;
+}
+
+th{
+  font-size:.85rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:rgba(234,241,255,.7);
+}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  border-radius:999px;
+  font-weight:1000;
+  font-size:.85rem;
+  border:1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06);
+}
+
+.p-present{ box-shadow: inset 0 0 0 999px rgba(22,163,74,.12); }
+.p-absent{ box-shadow: inset 0 0 0 999px rgba(239,68,68,.12); }
+.p-none{
+  box-shadow: inset 0 0 0 999px rgba(255,255,255,.06);
+  color: rgba(234,241,255,.75);
+}
+
+.action{
+  border:none;
+  cursor:pointer;
+  border-radius:14px;
+  padding:10px 12px;
+  font-weight:1000;
+  background: rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  color:var(--ink);
+  transition: transform .25s var(--ease);
+}
+
+.action:hover{ transform: translateY(-3px) scale(1.03); }
+
+.action.present{
+  background: rgba(22,163,74,.16);
+  border:1px solid rgba(22,163,74,.28);
+}
+
+.action.absent{
+  background: rgba(239,68,68,.14);
+  border:1px solid rgba(239,68,68,.25);
+}
+
+.bin{
+  border:none;
+  cursor:pointer;
+  width:44px;
+  height:44px;
+  border-radius:16px;
+  background: rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  color:var(--ink);
+  font-size:1.1rem;
+  transition: transform .25s var(--ease);
+}
+
+.bin:hover{
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* register panel */
+.register-panel{
+  padding:16px 16px 18px;
+}
+
+.register-title{
+  font-weight:1000;
+  font-size:1.05rem;
+}
+
+.register-sub{
+  margin-top:6px;
+  color:var(--muted);
+  font-size:.92rem;
+}
+
+.nav-row{
+  margin-top:14px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.bigDate{
+  margin-top:14px;
+  font-size:1.2rem;
+  font-weight:1000;
+}
+
+.counter{
+  margin-top:6px;
+  color:rgba(234,241,255,.6);
+  font-size:.9rem;
+}
+
+hr.soft{
+  border:none;
+  border-top:1px solid rgba(255,255,255,.10);
+  margin:16px 0;
+}
+
+/* ------------------ FOOTER NAV ------------------ */
+.footer-nav{
+  margin-top:14px;
+  display:flex;
+  gap:10px;
+  padding:14px 18px 18px;
+  border-top:1px solid rgba(255,255,255,.10);
+}
+
+.small-btn{
+  border:none;
+  cursor:pointer;
+  border-radius:999px;
+  padding:12px 16px;
+  font-weight:1000;
+  color:var(--ink);
+  background: rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  transition: transform .25s var(--ease);
+}
+
+.small-btn:hover{
+  transform: translateY(-4px);
+}
+
+/* ------------------ RESPONSIVE ------------------ */
+@media(max-width:980px){
+  .container{ grid-template-columns:1fr; }
+  table{ min-width:0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Junior Soldier Register (2026)</h1>
+    <p>Select a member first, then navigate through their Sundays.</p>
+  </div>
+  <div id="bdl-flag">B.D.L</div>
+</header>
+
+<div class="wrapper">
+  <div class="container">
+
+    <!-- LEFT: FORM -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>➕ Add Junior Soldier</h2>
+          <p>Add a member once. Sundays are created automatically.</p>
+        </div>
+      </div>
+
+      <div class="form">
+        <div>
+          <label>First Name</label>
+          <input id="firstName" type="text" placeholder="e.g. Ashley" />
+        </div>
+
+        <div>
+          <label>Surname</label>
+          <input id="lastName" type="text" placeholder="e.g. Kachidza" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-add" onclick="addMember()">Add Member</button>
+          <button class="btn btn-clear" onclick="clearForm()">Clear</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-danger" onclick="wipeAllData()">🧨 Delete ALL Data</button>
+        </div>
+      </div>
+
+      <!-- FOOTER NAV: Brigade + Dashboard -->
+      <div class="footer-nav">
+        <button class="small-btn" onclick="location.href='brigade_register.html'">🛡️ Brigade</button>
+        <button class="small-btn" onclick="location.href='dashboard.html'">🏠 Dashboard</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: TABLE / REGISTER -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="tableTitle">👥 Members Overview</h2>
+          <p id="tableDesc">Press “Record” to select a member and mark their Sundays.</p>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button id="recordBtn" class="btn-mini btn-record" onclick="enterSelectMode()">📝 Record</button>
+          <button id="doneBtn" class="btn-mini btn-done" onclick="exitToNames()" style="display:none;">✅ Done</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="tableArea">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- REGISTER PANEL -->
+      <div class="register-panel" id="registerPanel" style="display:none;">
+        <div class="register-title" id="regMemberName">Member</div>
+        <div class="register-sub">Navigate through Sundays of 2026 and mark attendance.</div>
+
+        <hr class="soft" />
+
+        <div class="bigDate" id="regDate">Sunday Date</div>
+        <div class="counter" id="regCounter">Sunday 1 of 52</div>
+
+        <div style="margin-top:14px;">
+          <span class="pill p-none" id="regStatusPill">— Not Marked</span>
+        </div>
+
+        <div class="nav-row">
+          <button class="action" onclick="prevSunday()">⬅ Previous</button>
+          <button class="action" onclick="nextSunday()">Next ➡</button>
+        </div>
+
+        <div class="nav-row">
+          <button class="action present" onclick="markCurrent('Present')">✔ Present</button>
+          <button class="action absent" onclick="markCurrent('Absent')">✖ Absent</button>
+          <button class="action" onclick="markCurrent('Not Marked')">↩ Reset</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "BDL_JUNIOR_SOLDIER_2026";
+
+let VIEW_MODE = "NAMES"; // NAMES | SELECT | REGISTER
+let ACTIVE_MEMBER_ID = null;
+let ACTIVE_SUNDAY_INDEX = 0;
+
+window.addEventListener("load", () => { render(); });
+
+function getData(){ return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); }
+function saveData(data){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+function escapeHtml(text){
+  return text.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+             .replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+function toISODate(d){ const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0"); return `${y}-${m}-${day}`; }
+function formatDate(iso){ const d=new Date(iso+"T00:00:00"); return d.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"2-digit"}); }
+function countStats(member){ let p=0,a=0,n=0; member.sundays.forEach(s=>{ if(s.status==="Present") p++; else if(s.status==="Absent") a++; else n++; }); return {p,a,n}; }
+
+function getAllSundays2026(){
+  const sundays=[]; let d=new Date("2026-01-01T00:00:00"); while(d.getDay()!==0) d.setDate(d.getDate()+1); while(d.getFullYear()===2026){ sundays.push(toISODate(d)); d.setDate(d.getDate()+7); } return sundays;
+}
+
+function addMember(){
+  const f=document.getElementById("firstName").value.trim(), l=document.getElementById("lastName").value.trim();
+  if(!f||!l){ alert("Please enter First Name and Surname."); return; }
+  let data=getData(), key=(f+" "+l).toLowerCase();
+  if(data.some(m=>m.key===key)){ alert("That member already exists."); return; }
+  const sundays=getAllSundays2026();
+  const member={id:Date.now(), key, firstName:f, lastName:l, year:2026, sundays:sundays.map(d=>({date:d,status:"Not Marked"}))};
+  data.unshift(member); saveData(data); render(); clearForm();
+}
+
+function deleteMember(id){ if(!confirm("Delete this member and all Sundays for 2026?")) return; let data=getData(); data=data.filter(m=>m.id!==id); saveData(data); if(ACTIVE_MEMBER_ID===id){ ACTIVE_MEMBER_ID=null; ACTIVE_SUNDAY_INDEX=0; VIEW_MODE="NAMES"; } render(); }
+
+function markCurrent(status){ const m=getData().find(m=>m.id===ACTIVE_MEMBER_ID); if(!m) return; m.sundays[ACTIVE_SUNDAY_INDEX].status=status; saveData(getData()); renderRegisterPanel(); }
+function prevSunday(){ if(ACTIVE_SUNDAY_INDEX>0) ACTIVE_SUNDAY_INDEX--; renderRegisterPanel(); }
+function nextSunday(){ const m=getData().find(m=>m.id===ACTIVE_MEMBER_ID); if(ACTIVE_SUNDAY_INDEX<m.sundays.length-1) ACTIVE_SUNDAY_INDEX++; renderRegisterPanel(); }
+
+function enterRegister(id){ ACTIVE_MEMBER_ID=id; ACTIVE_SUNDAY_INDEX=0; VIEW_MODE="REGISTER"; document.getElementById("recordBtn").style.display="none"; document.getElementById("doneBtn").style.display="inline-block"; renderRegisterPanel(); }
+function enterSelectMode(){ VIEW_MODE="SELECT"; render(); }
+function exitToNames(){ VIEW_MODE="NAMES"; ACTIVE_MEMBER_ID=null; ACTIVE_SUNDAY_INDEX=0; render(); }
+
+function render(){
+  const data=getData(), tbody=document.getElementById("recordsBody"), thead=document.getElementById("thead");
+  tbody.innerHTML=""; thead.innerHTML=""; document.getElementById("registerPanel").style.display="none";
+  document.getElementById("recordBtn").style.display="inline-block"; document.getElementById("doneBtn").style.display="none"; VIEW_MODE="NAMES";
+  thead.innerHTML=`<tr><th>First Name</th><th>Surname</th><th>Present</th><th>Absent</th><th>Not Marked</th><th>Action</th></tr>`;
+  data.forEach(m=>{ const s=countStats(m); const tr=document.createElement("tr"); tr.innerHTML=`<td>${escapeHtml(m.firstName)}</td><td>${escapeHtml(m.lastName)}</td><td>${s.p}</td><td>${s.a}</td><td>${s.n}</td><td><button class="btn-mini" onclick="enterRegister(${m.id})">Record</button> <button class="btn-mini btn-danger" onclick="deleteMember(${m.id})">🗑 Delete</button></td>`; tbody.appendChild(tr); });
+}
+
+function renderRegisterPanel(){
+  const m=getData().find(m=>m.id===ACTIVE_MEMBER_ID); if(!m) return;
+  const panel=document.getElementById("registerPanel"); panel.style.display="block";
+  document.getElementById("regMemberName").textContent=m.firstName+" "+m.lastName;
+  const sunday=m.sundays[ACTIVE_SUNDAY_INDEX];
+  document.getElementById("regDate").textContent=formatDate(sunday.date);
+  document.getElementById("regCounter").textContent=`Sunday ${ACTIVE_SUNDAY_INDEX+1} of ${m.sundays.length}`;
+  const pill=document.getElementById("regStatusPill");
+  pill.textContent=sunday.status==="Not Marked"? "— Not Marked": sunday.status;
+  pill.className="pill "+(sunday.status==="Present"?"p-present": sunday.status==="Absent"?"p-absent":"p-none");
+}
+
+function clearForm(){ document.getElementById("firstName").value=""; document.getElementById("lastName").value=""; }
+function wipeAllData(){ if(confirm("Are you sure? All Junior Soldier data for 2026 will be lost!")){ localStorage.removeItem(STORAGE_KEY); ACTIVE_MEMBER_ID=null; ACTIVE_SUNDAY_INDEX=0; render(); } }
+</script>
+
+</body>
+</html>

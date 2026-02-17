@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Salvation Ledger — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg0:#05070c; --bg1:#0a0d16; --ink:#eaf1ff; --muted:rgba(234,241,255,.72);
+  --accent: linear-gradient(135deg, #22d3ee, #8b5cf6, #16a34a);
+  --radius:24px; --ease:cubic-bezier(.2,.9,.2,1);
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%; margin:0; font-family:'Poppins',sans-serif; color:var(--ink);}
+body{
+  background: linear-gradient(180deg, var(--bg0), var(--bg1));
+  display:grid; place-items:center; padding:20px;
+  position:relative;
+  overflow-x:hidden;
+}
+
+.orb{
+  position:absolute; border-radius:50%; filter:blur(36px); opacity:.35;
+  animation: floatOrb 15s ease-in-out infinite alternate;
+}
+.orb.one{width:300px;height:300px; left:-80px; top:50px; background:rgba(34,211,238,.35);}
+.orb.two{width:400px;height:400px; right:-120px; top:120px; background:rgba(139,92,246,.28);}
+.orb.three{width:500px;height:500px; left:30%; bottom:-150px; background:rgba(22,163,74,.20);}
+@keyframes floatOrb{from{transform:translate(0,0);} to{transform:translate(30px,-20px);}}
+
+.container{
+  width:100%; max-width:450px; background: rgba(255,255,255,.08);
+  border-radius:var(--radius); border:1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(20px); padding:32px; box-shadow:0 28px 80px rgba(0,0,0,.45);
+  display:flex; flex-direction:column; gap:16px;
+}
+
+h2{text-align:center; font-size:28px; margin-bottom:16px; background: var(--accent); -webkit-background-clip:text; color:transparent;}
+label{display:block; margin-bottom:6px; font-weight:600;}
+input{
+  width:100%; padding:14px; border-radius:16px; border:1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.25); color:var(--ink); margin-bottom:16px; font-size:15px;
+  transition: all .25s ease;
+}
+input:focus{border-color: rgba(34,211,238,.65); box-shadow:0 0 12px rgba(34,211,238,.18); transform:translateY(-2px);}
+
+button{
+  width:100%; padding:14px; border:none; border-radius:16px;
+  background: var(--accent); color:white; font-weight:800; font-size:16px; cursor:pointer;
+  transition: transform .25s var(--ease), filter .25s var(--ease);
+}
+button:hover{transform:translateY(-3px); filter: saturate(1.2);}
+#registerBtn{background: rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); color:var(--ink); margin-top:12px;}
+
+.toast{
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+  background: rgba(0,0,0,.65); color:white; padding:12px 16px; border-radius:16px;
+  opacity:0; transition: all .25s ease; z-index:1000; text-align:center; max-width:90%;
+}
+
+.credit{
+  position:fixed; bottom:10px; width:100%; text-align:center; font-size:13px;
+  color: rgba(234,241,255,0.5); line-height:1.3;
+}
+@media(max-width:480px){
+  .container{padding:20px;}
+  input{font-size:14px; padding:12px;}
+  button{font-size:15px; padding:12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="orb three"></div>
+
+<div class="container">
+  <h2>The Salvation Ledger</h2>
+  <form id="authForm">
+    <label for="email">Gmail</label>
+    <input type="email" id="email" placeholder="e.g. tinaye@gmail.com" required>
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="••••••••" required>
+    <button type="submit" id="loginBtn">Login</button>
+    <button type="button" id="registerBtn">Create Account</button>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="credit">
+  by Ashley Tinaye Kachidza<br>
+  KeYy. Nation
+</div>
+
+<script>
+// Toast helper
+const toastEl = document.getElementById('toast');
+let t;
+const toast = msg=>{
+  toastEl.textContent = msg;
+  toastEl.style.opacity='0';
+  clearTimeout(t);
+  requestAnimationFrame(()=>{toastEl.style.opacity='1';});
+  t=setTimeout(()=>{toastEl.style.opacity='0';},2500);
+};
+
+// Base64 encode/decode
+const encode = str => btoa(str);
+const decode = str => atob(str);
+
+function saveUser(email, password){
+  const users = JSON.parse(localStorage.getItem('users')||'{}');
+  users[email]=encode(password);
+  localStorage.setItem('users', JSON.stringify(users));
+}
+
+function validateUser(email, password){
+  const users = JSON.parse(localStorage.getItem('users')||'{}');
+  return users[email] && decode(users[email])===password;
+}
+
+// Login
+document.getElementById('loginBtn').addEventListener('click', e=>{
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const pw = document.getElementById('password').value;
+  if(validateUser(email,pw)){
+    toast('✅ Login successful!');
+    setTimeout(()=>window.location.href='dashboard.html',800);
+  } else {
+    toast('❌ Invalid credentials!');
+  }
+});
+
+// Register
+document.getElementById('registerBtn').addEventListener('click', ()=>{
+  const email = document.getElementById('email').value.trim();
+  const pw = document.getElementById('password').value;
+  if(!email.endsWith('@gmail.com')){
+    toast('❌ Only Gmail addresses allowed');
+    return;
+  }
+  saveUser(email,pw);
+  toast('✅ Account created! You can now login.');
+});
+</script>
+
+</body>
+</html>
